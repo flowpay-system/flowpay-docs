@@ -8,6 +8,20 @@
 ========================================
 ```
 
+## ▓▓▓ CHANGELOG: 29-DEC-2026
+
+────────────────────────────────────────
+**"CLOUDFLARE BOT FIGHT MODE RECOVERY (NØX → FLOWPAY)"**
+
+### └─ Incidente & Recuperação (sem alteração de código ou deploy)
+
+- **Causa raiz**: `ruleId: bot_fight_mode` (`action: managed_challenge`) na zona `flowpay.cash` bloqueando `POST /api/service/orders` a partir do backend NØX (Railway) em 28/12/2026.
+- **Intervenção**: desativação manual do Bot Fight Mode pelo arquiteto.
+- **Validação em 29/12/2026**: `GET /api/health` autenticado (`200` JSON) e smoke test controlado `POST /api/tokens/purchase` (`3k`, R\$ 69,00) com correspondência exata entre FlowPay D1 (`orders.id = 100`) e Postgres NØX (`payments.id = 13d49d71-1dde-483a-8cc8-d381579e49f5`), zero duplicidade.
+- **Classificação**: `checkout_creation: RESTORED` · `order_consistency: CONFIRMED` · `pix_settlement: NOT_PROVEN` · `token_credit: NOT_PROVEN` · `cloudflare_bot_protection_review: PENDING`.
+
+────────────────────────────────────────
+
 ## ▓▓▓ CHANGELOG: 08-FEB-2026
 
 ────────────────────────────────────────
